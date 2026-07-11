@@ -31,9 +31,10 @@ export const handler = async (event) => {
   const sources = Array.isArray(sourceList) && sourceList.length ? sourceList.join(", ") : "Referral";
 
   const prompt = `Look at this screenshot (could be a text message, Facebook message, website form submission, email, or call log) and pull out any car dealership lead info you can find. Respond with ONLY raw JSON, no markdown fences, no preamble, in exactly this shape:
-{"name": "", "phone": "", "email": "", "source": "", "note": ""}
+{"name": "", "phone": "", "email": "", "vehicle": "", "source": "", "note": ""}
 - "phone": digits/format as shown, empty string if none visible.
 - "email": empty string if none visible.
+- "vehicle": the specific vehicle the person is interested in, as shown (include year/make/model/trim if visible, e.g. "2025 Ford Maverick"). Empty string if no vehicle is mentioned.
 - "source": pick the single best match from this exact list: ${sources}. If genuinely unclear, use "Referral".
 - "note": one short sentence summarizing what the person wants or asked about, in plain language, based only on what's visible in the image. Empty string if nothing relevant.
 If you cannot find a name at all, leave "name" as empty string. Do not invent information that is not visible in the image.`;
