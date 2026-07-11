@@ -1,0 +1,20 @@
+{
+	"geolocation": {
+		"data": {
+			"city": "Columbus",
+			"country": {
+				"code": "US",
+				"name": "United States"
+			},
+			"subdivision": {
+				"code": "OH",
+				"name": "Ohio"
+			},
+			"timezone": "America/New_York",
+			"latitude": 39.9587,
+			"longitude": -82.9987,
+			"postalCode": "43215"
+		},
+		"timestamp": 1783773359617
+	}
+}
